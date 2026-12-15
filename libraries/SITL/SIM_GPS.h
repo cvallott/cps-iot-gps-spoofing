@@ -168,6 +168,17 @@ private:
     GPS_Data _gps_basestation_data;
 
     void simulate_jamming(GPS_Data &d);
+    
+    // [GPS-Spoofing] add spoofing struct and simulate spoofing method
+    struct {
+        uint32_t start_ms;
+        bool active;
+        float offset_n, offset_e;
+        float prev_offset_n, prev_offset_e;
+    } spoof[AP_SIM_MAX_GPS_SENSORS];
+
+    void simulate_spoofing(struct GPS_Data &d);
+    // ---
 
     // get delayed data
     GPS_Data interpolate_data(const GPS_Data &d, uint32_t delay_ms);

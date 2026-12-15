@@ -153,7 +153,45 @@ const AP_Param::GroupInfo SIM::GPSParms::var_info[] = {
     // @Bitmask: 0:UBlox GPS is F9P
     // @User: Advanced
     AP_GROUPINFO("OPTIONS",  18, GPSParms, options, 0),
+    
+    // [GPS-Spoofing]
+    
+    // @Param: SPF_EN
+    // @DisplayName: GPS spoof enable
+    // @Description: Enable simulated adaptive GPS spoofing
+    // @Values: 0:Disabled, 1:Enabled
+    // @User: Advanced
+    AP_GROUPINFO("SPF_EN", 19, GPSParms, spoof_enable, 0),
 
+    // @Param: SPF_OFN
+    // @DisplayName: GPS spoof target offset North
+    // @Description: Target North offset (m)
+    // @Units: m
+    // @User: Advanced
+    AP_GROUPINFO("SPF_OFN", 20, GPSParms, spoof_ofs_n, 0),
+
+    // @Param: SPF_OFE
+    // @DisplayName: GPS spoof target offset East
+    // @Description: Target East offset (m)
+    // @Units: m
+    // @User: Advanced
+    AP_GROUPINFO("SPF_OFE", 21, GPSParms, spoof_ofs_e, 0),
+
+    // @Param: SPF_RAT
+    // @DisplayName: GPS spoof drag rate
+    // @Description: Max rate (m/s) the spoofed fix is dragged at
+    // @Units: m/s
+    // @User: Advanced
+    AP_GROUPINFO("SPF_RAT", 22, GPSParms, spoof_rate, 0.1f),
+
+    // @Param: SPF_DLY
+    // @DisplayName: GPS spoof start delay
+    // @Description: Delay (s) after lock before the attack starts
+    // @Units: s
+    // @User: Advanced
+    AP_GROUPINFO("SPF_DLY", 23, GPSParms, spoof_delay, 10),
+    // ---
+    
     AP_GROUPEND
 };
 }

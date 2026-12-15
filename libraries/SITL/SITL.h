@@ -338,6 +338,11 @@ public:
         AP_Int8 jam; // jamming simulation enable
         AP_Float heading_offset; // heading offset in degrees
         AP_Int32 options; // GPS options bitmask
+        // [GPS-Spoofing]
+        AP_Int8 spoof_enable;
+        AP_Float spoof_ofs_n, spoof_ofs_e, spoof_rate; 
+        AP_Int16 spoof_delay;
+        // ---
     };
     GPSParms gps[AP_SIM_MAX_GPS_SENSORS];
 
