@@ -19,6 +19,8 @@
 *.bin
 !*_bl.bin
 !font*.bin
+# Allow .bin files inside experiments
+!experiments/**/*.bin
 *.d
 *.dfu
 *.dll
