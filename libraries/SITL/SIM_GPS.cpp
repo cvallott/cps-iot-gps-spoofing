@@ -601,9 +601,72 @@ void GPS::update()
     if (params.jam == 1) {
         simulate_jamming(d);
     }
+    
+    // [GPS-Spoofing]
+    simulate_spoofing(d);
+    // ---
 
     backend->publish(&d);
 }
+
+// [GPS-Spoofing] Simulate Spoofing attack
+// You can find further explanations in the report
+void GPS::simulate_spoofing(struct GPS_Data &d)
+{
+    auto &sp = spoof[instance];
+    const auto &params = _sitl->gps[instance];
+    const uint32_t now_ms = AP_HAL::millis();
+
+    if (!params.spoof_enable) {
+        sp.active = false;
+        sp.start_ms = 0;
+        return;
+    }
+    
+    if (sp.start_ms == 0) {
+        if (!d.have_lock) {
+            return;
+        }
+        sp.start_ms = now_ms;
+        sp.offset_n = sp.offset_e = 0.0f;
+        sp.prev_offset_n = sp.prev_offset_e = 0.0f;
+    }
+
+    if (!sp.active && (now_ms - sp.start_ms) >= (uint32_t)(params.spoof_delay * 1000)) {
+        sp.active = true;
+    }
+    if (!sp.active) {
+        return;
+    }
+    
+    const float dt = 1.0f / params.hertz;
+    const float max_step = params.spoof_rate * dt;
+
+    const float dn = params.spoof_ofs_n - sp.offset_n;
+    const float de = params.spoof_ofs_e - sp.offset_e;
+    const float dist = sqrtf(dn*dn + de*de);
+    if (dist > max_step && dist > 0) {
+        sp.offset_n += dn * (max_step / dist);
+        sp.offset_e += de * (max_step / dist);
+    } else {
+        sp.offset_n = params.spoof_ofs_n;
+        sp.offset_e = params.spoof_ofs_e;
+    }
+    
+    const float drag_vel_n = (sp.offset_n - sp.prev_offset_n) / dt;
+    const float drag_vel_e = (sp.offset_e - sp.prev_offset_e) / dt;
+    sp.prev_offset_n = sp.offset_n;
+    sp.prev_offset_e = sp.offset_e;
+    
+    const double earth_rad_inv = 1.569612305760477e-7;
+    const double lng_scale_factor = earth_rad_inv / cos(radians(d.latitude));
+    d.latitude  += degrees(sp.offset_n * earth_rad_inv);
+    d.longitude += degrees(sp.offset_e * lng_scale_factor);
+
+    d.speedN += drag_vel_n;
+    d.speedE += drag_vel_e;
+} 
+// ---
 
 void GPS_Backend::update_read()
 {
