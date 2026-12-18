@@ -1,6 +1,8 @@
 # Cyberphysical System and IoT Security - project 1
 Andrea Santi 2198787 [@andreasanti03](https://github.com/andreasanti03) - Caterina Vallotto 2188346 [@cvallott](https://github.com/cvallott)
 
+Università degli Studi di Padova - Professor Alessandro Brighente
+
 This repository collects all the ArduCopter SITL environment used for the project of Cyberphysical System and IoT Security.
 The goal was to analyse and replicate the paper "Tractor Beam: Safe-hijacking of Consumer Drones with Adaptive GPS Spoofing". In particular we focused on statergy C but using a new stable versione of Copter: Copter-4.7.2.
 To find more about the analysis, see [our Report](https://github.com/cvallott/cps-iot-gps-spoofing/blob/main/Report-GPS-Spoofing.pdf).
